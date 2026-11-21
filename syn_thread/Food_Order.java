@@ -5,7 +5,6 @@ package syn_thread;
 
     boolean foodReady = false;
 
-    // Customer Thread
     synchronized void customer() {
 
         System.out.println("Customer: Waiting for food...");
@@ -21,7 +20,6 @@ package syn_thread;
         System.out.println("Customer: Food received!");
     }
 
-    // Chef Thread
     synchronized void chef() {
 
         System.out.println("Chef: Preparing food...");
@@ -44,14 +42,14 @@ package syn_thread;
 
     public static void main(String[] args) {
 
-        Food_Order obj = new Food_Order();
+        Food_Order food_order = new Food_Order();
 
         Thread t1 = new Thread(() -> {
-            obj.customer();
+            food_order.customer();
         });
 
         Thread t2 = new Thread(() -> {
-            obj.chef();
+            food_order.chef();
         });
 
         t1.start();
